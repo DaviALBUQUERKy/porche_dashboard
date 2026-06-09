@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Porsche Sales Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{background:#0f0f10;color:#fff;font-family:Arial,sans-serif;margin:0}
+.header{padding:28px 40px;border-bottom:1px solid #2a2a2a;background:#111}
+.logo{font-size:30px;letter-spacing:4px;font-weight:bold}
+.container{padding:24px 40px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#171717;border:1px solid #2f2f2f;border-radius:16px;padding:18px}
+select{width:100%;padding:12px;background:#0f0f10;color:white;border:1px solid #444;border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.kpi-value{font-size:34px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px}
+.insight{line-height:1.7;color:#ddd}
+h2,h3{font-weight:500}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo">PORSCHE SALES INTELLIGENCE</div>
+</div>
+
+<div class="container">
+<div class="filters">
+<div class="card"><label>Modelo Porsche</label><select><option>Todos</option></select></div>
+<div class="card"><label>Model Year</label><select><option>Todos</option></select></div>
+<div class="card"><label>City</label><select><option>Todas</option></select></div>
+<div class="card"><label>Pay Method</label><select><option>Todos</option></select></div>
+</div>
+
+<div class="kpis">
+<div class="card"><div>Ano mais vendido</div><div class="kpi-value">2024</div></div>
+<div class="card"><div>Cidades analisadas</div><div class="kpi-value">79</div></div>
+<div class="card"><div>Modelos Porsche</div><div class="kpi-value">40</div></div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Principais modelos vendidos por cidade</h3>
+<canvas id="chart1"></canvas>
+</div>
+<div class="card">
+<h3>Insights de popularidade</h3>
+<div class="insight">
+<ul>
+<li>Identifique rapidamente quais modelos lideram em cada cidade.</li>
+<li>Compare a concentração de vendas por região.</li>
+<li>Destaque oportunidades para campanhas locais focadas nos modelos mais procurados.</li>
+<li>Acompanhe o ano-modelo com maior saída ao longo do período selecionado.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const data={"Albuquerque": {"model": "911 Turbo", "sales": 1}, "Anaheim": {"model": "Taycan GTS", "sales": 1}, "Anchorage": {"model": "911 Carrera Cabriolet", "sales": 1}, "Arlington": {"model": "911 GT3 RS", "sales": 1}, "Atlanta": {"model": "911 Carrera Cabriolet", "sales": 1}, "Austin": {"model": "Cayenne Coupe", "sales": 1}, "Bakersfield": {"model": "Cayenne E-Hybrid", "sales": 1}, "Boise": {"model": "911 GT3", "sales": 1}, "Boston": {"model": "718 Cayman", "sales": 1}, "Buffalo": {"model": "Panamera Turbo S", "sales": 1}, "Chandler": {"model": "911 Carrera GTS", "sales": 1}, "Charlotte": {"model": "Cayenne E-Hybrid", "sales": 1}, "Chesapeake": {"model": "911 Targa 4S", "sales": 1}, "Chicago": {"model": "718 Boxster", "sales": 1}, "Cincinnati": {"model": "Cayenne Turbo GT", "sales": 1}, "Cleveland": {"model": "Macan", "sales": 1}, "Colorado Springs": {"model": "Panamera Turbo", "sales": 1}, "Columbus": {"model": "718 Cayman GT4 RS", "sales": 1}, "Corpus Christi": {"model": "Panamera 4", "sales": 1}, "Dallas": {"model": "Taycan Turbo", "sales": 2}, "Denver": {"model": "Macan S", "sales": 1}, "Detroit": {"model": "Cayenne", "sales": 1}, "Durham": {"model": "Macan GTS", "sales": 1}, "Fort Worth": {"model": "Panamera 4 E-Hybrid", "sales": 1}, "Fresno": {"model": "Macan GTS", "sales": 1}, "Garland": {"model": "Panamera", "sales": 1}, "Greensboro": {"model": "Macan", "sales": 1}, "Henderson": {"model": "Cayenne", "sales": 1}, "Honolulu": {"model": "911 Carrera S", "sales": 1}, "Houston": {"model": "Cayenne Turbo GT", "sales": 1}, "Indianapolis": {"model": "911 Carrera GTS", "sales": 1}, "Irvine": {"model": "Macan Electric", "sales": 1}, "Irving": {"model": "Cayenne Coupe", "sales": 1}, "Jacksonville": {"model": "Macan T", "sales": 1}, "Jersey City": {"model": "Cayenne S", "sales": 1}, "Kansas City": {"model": "Panamera 4S", "sales": 1}, "Laredo": {"model": "Taycan 4S", "sales": 1}, "Las Vegas": {"model": "911 GT3", "sales": 2}, "Lexington": {"model": "718 Spyder RS", "sales": 1}, "Lincoln": {"model": "Taycan Turbo S", "sales": 1}, "Long Beach": {"model": "718 Boxster", "sales": 1}, "Los Angeles": {"model": "Taycan 4S", "sales": 1}, "Lubbock": {"model": "911 Turbo S", "sales": 1}, "Madison": {"model": "Cayenne E-Hybrid", "sales": 1}, "Mesa": {"model": "Macan T", "sales": 2}, "Miami": {"model": "Panamera 4", "sales": 1}, "Milwaukee": {"model": "Taycan", "sales": 1}, "Minneapolis": {"model": "911 Targa 4S", "sales": 1}, "Nashville": {"model": "Cayenne S", "sales": 1}, "New Orleans": {"model": "911 Dakar", "sales": 1}, "New York": {"model": "911 Carrera S", "sales": 1}, "Newark": {"model": "Panamera 4 E-Hybrid", "sales": 1}, "Norfolk": {"model": "Macan T", "sales": 1}, "Oakland": {"model": "911 Targa 4", "sales": 2}, "Omaha": {"model": "718 Boxster", "sales": 1}, "Orlando": {"model": "911 Carrera", "sales": 1}, "Philadelphia": {"model": "Panamera", "sales": 1}, "Phoenix": {"model": "Cayenne Coupe", "sales": 1}, "Pittsburgh": {"model": "Taycan Cross Turismo", "sales": 1}, "Plano": {"model": "718 Cayman GT4 RS", "sales": 1}, "Portland": {"model": "718 Spyder RS", "sales": 1}, "Raleigh": {"model": "Taycan GTS", "sales": 1}, "Reno": {"model": "718 Boxster GTS", "sales": 1}, "Riverside": {"model": "911 Dakar", "sales": 1}, "Sacramento": {"model": "Cayenne S", "sales": 1}, "Salt Lake City": {"model": "911 Dakar", "sales": 1}, "San Antonio": {"model": "Macan Electric", "sales": 1}, "San Diego": {"model": "Cayenne E-Hybrid", "sales": 1}, "San Francisco": {"model": "Panamera 4S", "sales": 1}, "San Jose": {"model": "Cayenne", "sales": 1}, "Scottsdale": {"model": "Taycan", "sales": 1}, "Seattle": {"model": "718 Cayman", "sales": 1}, "St. Louis": {"model": "Macan S", "sales": 1}, "Tampa": {"model": "911 Carrera", "sales": 1}, "Toledo": {"model": "718 Cayman S", "sales": 1}, "Tucson": {"model": "Cayenne Coupe", "sales": 1}, "Tulsa": {"model": "Panamera", "sales": 1}, "Virginia Beach": {"model": "Taycan 4S", "sales": 1}, "Wichita": {"model": "Cayenne Turbo", "sales": 1}};
+new Chart(document.getElementById('chart1'), {
+ type:'bar',
+ data:{
+   labels:Object.keys(data),
+   datasets:[{label:'Vendas do modelo líder', data:Object.values(data).map(v=>v.sales)}]
+ }
+});
+</script>
+</body>
+</html>
